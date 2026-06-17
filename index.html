@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>상민오빠 종강 축하해 🎓</title>
+<style>
+  /* ===================== 기본 설정 ===================== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    /* 따뜻한 크림 - 연노랑 - 연분홍 그라데이션 배경 */
+    background: linear-gradient(160deg, #fff6ea 0%, #fff0d9 35%, #ffe9ef 70%, #ffe0e8 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+    position: relative;
+    color: #5a4a42;
+  }
+
+  /* ===================== 배경에 떠다니는 하트 & 별 ===================== */
+  .floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floatie {
+    position: absolute;
+    bottom: -10%;
+    opacity: 0.35;
+    animation: floatUp linear infinite;
+    font-size: 20px;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.35;
+    }
+    90% {
+      opacity: 0.25;
+    }
+    100% {
+      transform: translateY(-110vh) translateX(20px) rotate(25deg);
+      opacity: 0;
+    }
+  }
+
+  /* ===================== 카드 ===================== */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: #fffdf8;
+    border-radius: 28px;
+    padding: 38px 26px 32px;
+    box-shadow: 0 12px 30px rgba(255, 178, 190, 0.35),
+      0 4px 10px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    border: 1px solid rgba(255, 220, 230, 0.6);
+    transition: transform 0.25s ease;
+  }
+
+  /* 버튼 클릭 시 카드가 통통 튀는 애니메이션 */
+  .card.bounce {
+    animation: bounceCard 0.55s ease;
+  }
+
+  @keyframes bounceCard {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.04) rotate(-1deg); }
+    55% { transform: scale(0.98) rotate(1deg); }
+    75% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  /* 카드 반짝이는 효과 (글로우) */
+  .card.sparkle {
+    box-shadow: 0 0 0 4px rgba(255, 214, 160, 0.5),
+      0 12px 30px rgba(255, 178, 190, 0.45);
+  }
+
+  .top-deco {
+    font-size: 26px;
+    margin-bottom: 6px;
+    letter-spacing: 4px;
+  }
+
+  /* ===================== 제목 ===================== */
+  /* 🔧 여기 수정: 제목 문구를 원하는 대로 바꿔주세요 */
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #6b4a42;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  /* ===================== 기본 응원 문구 ===================== */
+  /* 🔧 여기 수정: 기본 응원 문구 두 줄을 원하는 문구로 바꿔주세요 */
+  .subtitle {
+    font-size: 15px;
+    color: #8a7268;
+    line-height: 1.7;
+    margin-bottom: 26px;
+  }
+
+  /* ===================== D-day 영역 ===================== */
+  .dday-box {
+    background: linear-gradient(135deg, #fff1da, #ffe6ec);
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 26px;
+    border: 1px dashed #ffc9d6;
+  }
+
+  .dday-label {
+    font-size: 13px;
+    color: #b08a7d;
+    margin-bottom: 4px;
+  }
+
+  .dday-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: #e07a8f;
+  }
+
+  /* ===================== 랜덤 메시지 영역 ===================== */
+  .message-box {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+    margin-bottom: 22px;
+  }
+
+  #randomMessage {
+    font-size: 17px;
+    font-weight: 600;
+    color: #6b4a42;
+    line-height: 1.6;
+    transition: opacity 0.2s ease;
+  }
+
+  /* ===================== 버튼 ===================== */
+  .btn {
+    background: linear-gradient(135deg, #ffb6c1, #ffd9a0);
+    color: #5a3a35;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255, 160, 170, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255, 160, 170, 0.5);
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  /* ===================== 캐릭터 영역 (CSS로 그린 강아지 & 리본) ===================== */
+  .character-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px;
+    margin: 28px 0 18px;
+  }
+
+  /* 강아지 캐릭터 (스누피 느낌의 오마주, CSS로 직접 그림) */
+  .doggo {
+    width: 54px;
+    height: 54px;
+    position: relative;
+    animation: wiggle 2.6s ease-in-out infinite;
+  }
+
+  .doggo .head {
+    width: 44px;
+    height: 38px;
+    background: #ffffff;
+    border: 2px solid #5a4a42;
+    border-radius: 50% 50% 48% 48%;
+    position: absolute;
+    left: 5px;
+    top: 12px;
+  }
+
+  .doggo .ear {
+    width: 16px;
+    height: 24px;
+    background: #2e2a28;
+    border-radius: 50% 50% 50% 10%;
+    position: absolute;
+    top: 0px;
+  }
+  .doggo .ear.left { left: -2px; transform: rotate(-15deg); }
+  .doggo .ear.right { left: 32px; transform: rotate(15deg) scaleX(-1); }
+
+  .doggo .nose {
+    width: 8px;
+    height: 6px;
+    background: #2e2a28;
+    border-radius: 50%;
+    position: absolute;
+    left: 18px;
+    top: 28px;
+  }
+
+  .doggo .eye {
+    width: 3px;
+    height: 3px;
+    background: #2e2a28;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+  }
+  .doggo .eye.left { left: 14px; }
+  .doggo .eye.right { left: 28px; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  /* 작은 빨간 리본 캐릭터 (가정교사 히트맨 리본 느낌의 오마주, CSS로 직접 그림) */
+  .ribbon-chan {
+    width: 40px;
+    height: 46px;
+    position: relative;
+    animation: bobbing 2.2s ease-in-out infinite;
+  }
+
+  .ribbon-chan .face {
+    width: 34px;
+    height: 34px;
+    background: #fff3e6;
+    border: 2px solid #5a4a42;
+    border-radius: 50%;
+    position: absolute;
+    left: 3px;
+    top: 10px;
+  }
+
+  .ribbon-chan .eye2 {
+    width: 3px;
+    height: 4px;
+    background: #2e2a28;
+    border-radius: 50%;
+    position: absolute;
+    top: 23px;
+  }
+  .ribbon-chan .eye2.left { left: 12px; }
+  .ribbon-chan .eye2.right { left: 22px; }
+
+  .ribbon-chan .blush {
+    width: 6px;
+    height: 4px;
+    background: #ffb4c0;
+    border-radius: 50%;
+    position: absolute;
+    top: 28px;
+  }
+  .ribbon-chan .blush.left { left: 8px; }
+  .ribbon-chan .blush.right { left: 26px; }
+
+  .ribbon-chan .ribbon {
+    width: 0;
+    height: 0;
+    position: absolute;
+    top: 2px;
+    left: 10px;
+  }
+  .ribbon-chan .ribbon::before,
+  .ribbon-chan .ribbon::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 10px;
+    background: #e8506b;
+    border: 1.5px solid #5a4a42;
+  }
+  .ribbon-chan .ribbon::before {
+    left: -12px;
+    border-radius: 60% 10% 60% 10%;
+    transform: rotate(-20deg);
+  }
+  .ribbon-chan .ribbon::after {
+    left: 0px;
+    border-radius: 10% 60% 10% 60%;
+    transform: rotate(20deg);
+  }
+  .ribbon-chan .ribbon-center {
+    width: 7px;
+    height: 7px;
+    background: #c43c54;
+    border: 1.5px solid #5a4a42;
+    border-radius: 50%;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 2;
+  }
+
+  @keyframes bobbing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ===================== 하단 문구 ===================== */
+  .footer-note {
+    font-size: 12.5px;
+    color: #b3a299;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  .deco-line {
+    font-size: 13px;
+    color: #e3a9b4;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 360px) {
+    h1 { font-size: 22px; }
+    .dday-text { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 배경에 은은하게 떠다니는 하트/별 (JS로 동적으로 추가됨) -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="card" id="mainCard">
+    <div class="top-deco">⋆˙⊹ ♡ ⊹˙⋆</div>
+
+    <!-- 🔧 여기 수정: 제목 -->
+    <h1>상민오빠 종강 축하해 🎓</h1>
+
+    <!-- 🔧 여기 수정: 기본 응원 문구 -->
+    <p class="subtitle">
+      한 학기동안 바나나우유 만드느라 고생했엉🍌<br />
+      인턴이랑 같이 하느라구 고생했엉💛
+    </p>
+
+    <!-- D-day 영역 -->
+    <div class="dday-box">
+      <div class="dday-label">우리 만나는 날까지</div>
+      <div class="dday-text" id="ddayText">계산 중...</div>
+    </div>
+
+    <!-- 랜덤 응원 메시지 영역 -->
+    <div class="message-box">
+      <p id="randomMessage">버튼을 눌러서 응원 메시지를 받아봐!</p>
+    </div>
+
+    <button class="btn" id="messageBtn">다른 메시지 보기 🎲</button>
+
+    <!-- 캐릭터 장식 (스누피 & 리본짱 오마주, CSS로 직접 그린 캐릭터) -->
+    <div class="character-row">
+      <div class="doggo">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="head"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+      <div class="ribbon-chan">
+        <div class="ribbon"></div>
+        <div class="ribbon-center"></div>
+        <div class="face"></div>
+        <div class="eye2 left"></div>
+        <div class="eye2 right"></div>
+        <div class="blush left"></div>
+        <div class="blush right"></div>
+      </div>
+    </div>
+
+    <!-- 🔧 여기 수정: 하단 문구 -->
+    <p class="footer-note">
+      이 페이지는 너를 응원하려고 만든 작은 마음이야.
+      <span class="deco-line">⋆ ˚｡⋆୨୧˚ ♡ ˚୨୧⋆｡˚ ⋆</span>
+    </p>
+  </div>
+
+<script>
+  /* =========================================================
+     1) D-day 계산 기능
+     🔧 여기 수정: 아래 targetDateString 값을 원하는 날짜로 바꾸세요
+     형식은 "YYYY-MM-DD" 그대로 유지해주세요.
+  ========================================================= */
+  const targetDateString = "2026-06-18"; // 🔧 여기 수정: 목표 날짜
+
+  function updateDday() {
+    const ddayEl = document.getElementById("ddayText");
+
+    // 목표 날짜와 오늘 날짜를 시간 00:00 기준으로 맞춰서 비교
+    const target = new Date(targetDateString + "T00:00:00");
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const diffMs = target - today;
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffDays > 0) {
+      // 아직 날짜가 남은 경우
+      const ddayStr = String(diffDays).padStart(3, "0");
+      ddayEl.textContent = `동묘가는 날까지 D-${ddayStr}`;
+    } else if (diffDays === 0) {
+      // 오늘이 바로 그날인 경우
+      ddayEl.textContent = "드디어 만나는 날이야! 🎉";
+    } else {
+      // 날짜가 지난 경우
+      ddayEl.textContent = "드디어 만나는 날이야!";
+    }
+  }
+
+  updateDday();
+
+  /* =========================================================
+     2) 랜덤 응원 메시지 기능
+     🔧 여기 수정: 아래 배열의 문구들을 원하는 내용으로 자유롭게 바꾸거나 추가하세요
+  ========================================================= */
+  const messages = [
+    "바나나우유 만드느라 고생했🥰",
+    "종강민의 종강을 축하행 !!!",
+    "밥 잘 먹구 이제 잘 자야됑!!",
+    "집 가서 푹 쉬고 힐링해용!",
+    "말랑이 사줭",
+    "인턴도 하고 학교도 다니고 너무너무 고생했다아",
+    "요리도 잘하구 효자 이상밈~!!",
+    "보고싶엉 히히",
+    "이거 보면 다미 사진도 보내줭",
+    "같이 영화보러 갈랭?",
+    "오늘의 너도 정말 소중해.",
+    "광고의 왕 이상민",
+    "네 하루 끝에 작은 위로가 되었으면 좋겠어.",
+    "내일은 오늘보다 조금 더 가벼웠으면 좋겠다.",
+    "언제나 네가 자랑스러워."
+  ];
+
+  let lastIndex = -1; // 같은 메시지가 연속으로 나오지 않도록 체크용
+
+  function getRandomMessage() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * messages.length);
+    } while (idx === lastIndex && messages.length > 1);
+    lastIndex = idx;
+    return messages[idx];
+  }
+
+  const messageBtn = document.getElementById("messageBtn");
+  const messageEl = document.getElementById("randomMessage");
+  const card = document.getElementById("mainCard");
+
+  messageBtn.addEventListener("click", () => {
+    // 메시지 살짝 페이드 효과
+    messageEl.style.opacity = 0;
+
+    setTimeout(() => {
+      messageEl.textContent = getRandomMessage();
+      messageEl.style.opacity = 1;
+    }, 150);
+
+    // 카드 통통 튀는 + 반짝이는 애니메이션
+    card.classList.remove("bounce", "sparkle");
+    // 강제 리플로우로 애니메이션 재시작
+    void card.offsetWidth;
+    card.classList.add("bounce", "sparkle");
+
+    setTimeout(() => {
+      card.classList.remove("sparkle");
+    }, 600);
+  });
+
+  /* =========================================================
+     3) 배경에 떠다니는 하트 & 별 애니메이션 생성
+  ========================================================= */
+  const floatingBg = document.getElementById("floatingBg");
+  const floatieEmojis = ["♡", "✦", "✧", "🤍", "⋆"];
+  const FLOATIE_COUNT = 16; // 떠다니는 요소 개수 (너무 많으면 무거워지니 적당히)
+
+  for (let i = 0; i < FLOATIE_COUNT; i++) {
+    const span = document.createElement("span");
+    span.className = "floatie";
+    span.textContent =
+      floatieEmojis[Math.floor(Math.random() * floatieEmojis.length)];
+
+    const left = Math.random() * 100; // 가로 위치 (%)
+    const duration = 10 + Math.random() * 12; // 떠오르는 속도
+    const delay = Math.random() * 14; // 시작 지연
+    const size = 12 + Math.random() * 14; // 크기
+
+    span.style.left = left + "%";
+    span.style.fontSize = size + "px";
+    span.style.animationDuration = duration + "s";
+    span.style.animationDelay = delay + "s";
+
+    floatingBg.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
